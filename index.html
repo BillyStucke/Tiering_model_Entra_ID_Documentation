@@ -1,0 +1,1730 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documentation Technique - Modèle de Sécurité par Tiers</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f5f5;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: white;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+        
+        header {
+            background: linear-gradient(135deg, #0078d4 0%, #005a9e 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+        
+        nav {
+            background-color: #005a9e;
+            padding: 15px 40px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        nav ul {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 8px 15px;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+        
+        nav a:hover {
+            background-color: rgba(255,255,255,0.2);
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .tier-section {
+            margin-bottom: 60px;
+            padding-bottom: 40px;
+            border-bottom: 2px solid #e0e0e0;
+        }
+        
+        .tier-section:last-child {
+            border-bottom: none;
+        }
+        
+        .tier-header {
+            background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
+            padding: 25px;
+            border-left: 5px solid #0078d4;
+            margin-bottom: 30px;
+            border-radius: 4px;
+        }
+        
+        .tier-header h2 {
+            color: #0078d4;
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+        
+        .tier-header .objective {
+            font-size: 1.1em;
+            color: #555;
+            font-style: italic;
+        }
+        
+        h3 {
+            color: #005a9e;
+            font-size: 1.5em;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e0e0e0;
+        }
+        
+        h4 {
+            color: #0078d4;
+            font-size: 1.2em;
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+        
+        .definition-box {
+            background-color: #f8f9fa;
+            border-left: 4px solid #28a745;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        
+        .warning-box {
+            background-color: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        
+        .danger-box {
+            background-color: #f8d7da;
+            border-left: 4px solid #dc3545;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        
+        .info-box {
+            background-color: #d1ecf1;
+            border-left: 4px solid #17a2b8;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        
+        ul, ol {
+            margin-left: 30px;
+            margin-bottom: 15px;
+        }
+        
+        li {
+            margin-bottom: 8px;
+        }
+        
+        .policy-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .policy-table th {
+            background-color: #0078d4;
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+        
+        .policy-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .policy-table tr:hover {
+            background-color: #f8f9fa;
+        }
+        
+        .policy-id {
+            font-weight: bold;
+            color: #0078d4;
+        }
+        
+        code {
+            background-color: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+        }
+        
+        .signal-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .signal-item {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-left: 3px solid #0078d4;
+            border-radius: 4px;
+        }
+        
+        .signal-item strong {
+            color: #005a9e;
+            display: block;
+            margin-bottom: 5px;
+        }
+        
+        footer {
+            background-color: #2d3748;
+            color: white;
+            text-align: center;
+            padding: 30px;
+            margin-top: 40px;
+        }
+        
+        @media print {
+            nav {
+                position: static;
+            }
+            
+            .tier-section {
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Documentation Technique</h1>
+            <p>Modèle de Sécurité par Tiers - Microsoft Entra ID & Azure</p>
+        </header>
+        
+        <nav>
+            <ul>
+                <li><a href="#tier0">Tier 0 - Admins</a></li>
+                <li><a href="#tier1">Tier 1 - Utilisateurs Internes</a></li>
+                <li><a href="#tier2">Tier 2 - Utilisateurs Externes</a></li>
+                <li><a href="#tier3">Tier 3 - Appareils</a></li>
+                <li><a href="#tier4">Tier 4 - Applications</a></li>
+            </ul>
+        </nav>
+        
+        <div class="content">
+            <!-- TIER 0 -->
+            <section id="tier0" class="tier-section">
+                <div class="tier-header">
+                    <h2>Tier 0 - Utilisateurs Administrateurs</h2>
+                    <p class="objective">Identités à privilèges élevés capables de compromettre l'ensemble du tenant</p>
+                </div>
+                
+                <div class="definition-box">
+                    <h4>Identités appartenant au Tier 0</h4>
+                    <ul>
+                        <li>Global Administrator</li>
+                        <li>Privileged Role Administrator</li>
+                        <li>Security Administrator</li>
+                        <li>Conditional Access Administrator</li>
+                        <li>Identity Governance Administrator</li>
+                        <li>Comptes d'administration dédiés (pas d'usage quotidien)</li>
+                    </ul>
+                </div>
+                
+                <h3>Mécanismes de Sécurité</h3>
+                
+                <h4>1. PIM (Privileged Identity Management) - Obligatoire</h4>
+                <ul>
+                    <li>Activation Just-In-Time (JIT)</li>
+                    <li>Approbation obligatoire</li>
+                    <li>Justification obligatoire</li>
+                    <li>Durée maximale : 1 heure</li>
+                    <li>Notification en temps réel</li>
+                    <li>Audit systématique</li>
+                </ul>
+                
+                <h4>2. MFA Phishing-Resistant</h4>
+                <ul>
+                    <li>FIDO2</li>
+                    <li>Windows Hello for Business</li>
+                    <li>Certificat (CBA)</li>
+                </ul>
+                
+                <h4>3. Privileged Access Workstations (PAW)</h4>
+                <div class="info-box">
+                    <strong>Configuration minimale d'un PAW :</strong>
+                    <ul>
+                        <li>Windows 11 Enterprise</li>
+                        <li>Jointure : Entra Joined uniquement</li>
+                        <li>Gestion : Intune obligatoire</li>
+                        <li>EDR : Defender for Endpoint obligatoire</li>
+                        <li>Chiffrement : BitLocker XTS-AES 256</li>
+                        <li>TPM 2.0 obligatoire</li>
+                        <li>Secure Boot obligatoire</li>
+                    </ul>
+                </div>
+                
+                <div class="danger-box">
+                    <strong>Restrictions PAW :</strong>
+                    <ul>
+                        <li>Pas de navigateur personnel</li>
+                        <li>Pas de client mail</li>
+                        <li>Pas de Teams</li>
+                        <li>Pas de OneDrive</li>
+                        <li>Pas d'accès internet libre (proxy filtrant)</li>
+                        <li>Pas d'applications non Microsoft</li>
+                        <li>Pas de SMBv1</li>
+                        <li>Pas de comptes locaux non gérés</li>
+                    </ul>
+                </div>
+                
+                <h4>4. Contrôles Avancés PAW</h4>
+                <ul>
+                    <li>WDAC (Windows Defender Application Control) activé</li>
+                    <li>ASR (Attack Surface Reduction) activé</li>
+                    <li>Tamper Protection activée</li>
+                    <li>Désactivation des macros Office</li>
+                    <li>Désactivation des ports USB (sauf exceptions signées)</li>
+                </ul>
+                
+                <h4>5. Identity Protection</h4>
+                <ul>
+                    <li>Risque utilisateur élevé : Blocage immédiat</li>
+                    <li>Risque session élevé : Blocage immédiat</li>
+                    <li>Risque utilisateur moyen : MFA + réauthentification</li>
+                    <li>Risque impossible à évaluer : Blocage</li>
+                </ul>
+                
+                <h4>6. Segmentation Stricte des Rôles</h4>
+                <ul>
+                    <li>Aucun Global Admin permanent</li>
+                    <li>Rôles séparés : Identity Admin, Security Admin, Global Reader</li>
+                </ul>
+                
+                <h4>7. Restrictions OAuth</h4>
+                <ul>
+                    <li>Consentement utilisateur désactivé</li>
+                    <li>Consentement admin via workflow</li>
+                </ul>
+                
+                <h3>Intune Compliance Policies - Signaux Tier 0</h3>
+                
+                <div class="signal-list">
+                    <div class="signal-item">
+                        <strong>Signal 1 - Chiffrement</strong>
+                        BitLocker XTS-AES 256, TPM 2.0, Secure Boot
+                    </div>
+                    <div class="signal-item">
+                        <strong>Signal 2 - OS Minimum</strong>
+                        Windows 11 Enterprise 23H2 minimum, Build < 90 jours
+                    </div>
+                    <div class="signal-item">
+                        <strong>Signal 3 - EDR Obligatoire</strong>
+                        Defender for Endpoint, Tamper Protection, ASR, WDAC activés
+                    </div>
+                    <div class="signal-item">
+                        <strong>Signal 4 - Intégrité Système</strong>
+                        Device Health Attestation valide, Code Integrity, pas de rootkit
+                    </div>
+                    <div class="signal-item">
+                        <strong>Signal 5 - Mises à Jour</strong>
+                        Patchs < 14 jours, pas de vulnérabilité critique active
+                    </div>
+                    <div class="signal-item">
+                        <strong>Signal 6 - Compliance Personnalisée</strong>
+                        Utilisateur Tier 0 non admin local, poste tagué "PAW"
+                    </div>
+                </div>
+                
+                <h3>Conditional Access Tier 0</h3>
+                
+                <table class="policy-table">
+                    <thead>
+                        <tr>
+                            <th>Politique</th>
+                            <th>Conditions</th>
+                            <th>Contrôles</th>
+                            <th>Justification</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="policy-id">CA-T0-01</td>
+                            <td>Users: rôles privilégiés<br>Appareils: tous<br>Localisation: toutes</td>
+                            <td>Require MFA (FIDO2 uniquement)</td>
+                            <td>Empêcher phishing, MFA fatigue, attaques OTP</td>
+                        </tr>
+                        <tr>
+                            <td class="policy-id">CA-T0-02</td>
+                            <td>Device compliant avec tag "PAW"</td>
+                            <td>Require compliant device<br>Block non-compliant</td>
+                            <td>Empêcher l'administration depuis un poste compromis</td>
+                        </tr>
+                        <tr>
+                            <td class="policy-id">CA-T0-03</td>
+                            <td>Device non compliant ou non enregistré</td>
+                            <td>Block access</td>
+                            <td>Bloquer les appareils BYOD</td>
+                        </tr>
+                        <tr>
+                            <td class="policy-id">CA-T0-04</td>
+                            <td>Named locations = pays approuvés</td>
+                            <td>Block access</td>
+                            <td>Limiter l'accès aux localisations approuvées</td>
+                        </tr>
+                        <tr>
+                            <td class="policy-id">CA-T0-05</td>
+                            <td>Toutes les sessions</td>
+                            <td>Sign-in frequency: 1h<br>Persistent browser session: disabled</td>
+                            <td>Limiter la durée d'exposition des sessions</td>
+                        </tr>
+                        <tr>
+                            <td class="policy-id">CA-T0-06</td>
+                            <td>Cloud apps = liste blanche</td>
+                            <td>Block all others</td>
+                            <td>Empêcher l'accès à des applications utilisateur</td>
+                        </tr>
+                        <tr>
+                            <td class="policy-id">CA-T0-07</td>
+                            <td>Client apps = legacy authentication</td>
+                            <td>Block legacy authentication</td>
+                            <td>Empêcher les attaques par protocole obsolète</td>
+                        </tr>
+                        <tr>
+                            <td class="policy-id">CA-T0-08</td>
+                            <td>Toutes les sessions</td>
+                            <td>Sign-in frequency: 1h<br>Token lifetime réduit<br>Require reauthentication</td>
+                            <td>Renforcer la sécurité des sessions</td>
+                        </tr>
+                        <tr>
+                            <td class="policy-id">CA-T0-09</td>
+                            <td>Device risk = medium or high</td>
+                            <td>Block access</td>
+                            <td>Empêcher un PAW compromis d'administrer le tenant</td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <h3>Exigences d'Architecture</h3>
+                
+                <div class="warning-box">
+                    <h4>Comptes d'Administration Dédiés</h4>
+                    <ul>
+                        <li>Aucun compte Tier 0 utilisé pour des tâches quotidiennes</li>
+                        <li>Aucun compte Tier 0 avec licence Office</li>
+                        <li>Aucun compte Tier 0 avec boîte mail, Teams, OneDrive, SharePoint</li>
+                        <li>Aucun accès aux applications utilisateur</li>
+                    </ul>
+                </div>
+                
+                <div class="info-box">
+                    <h4>Séparation Stricte des Identités</h4>
+                    <p>Un administrateur doit avoir 2 comptes distincts :</p>
+                    <ul>
+                        <li>Un compte utilisateur Tier 1</li>
+                        <li>Un compte admin Tier 0</li>
+                    </ul>
+                </div>
+                
+                <div class="danger-box">
+                    <h4>Interdictions Absolues</h4>
+                    <p>Un compte Tier 0 ne doit jamais :</p>
+                    <ul>
+                        <li>Lire des emails</li>
+                        <li>Utiliser Teams</li>
+                        <li>Naviguer librement sur internet</li>
+                        <li>Se connecter sur un poste utilisateur</li>
+                        <li>Installer des applications</li>
+                        <li>Utiliser un smartphone</li>
+                        <li>Utiliser un VPN non PAW</li>
+                        <li>Utiliser un réseau Wi-Fi public</li>
+                    </ul>
+                </div>
+                
+                <h3>Audit & Monitoring</h3>
+                
+                <h4>Audit Mensuel</h4>
+                <ul>
+                    <li>Activations PIM</li>
+                    <li>Accès Tier 0</li>
+                    <li>Tentatives d'accès depuis un poste non PAW</li>
+                </ul>
+                
+                <h4>Audit Trimestriel</h4>
+                <ul>
+                    <li>Rôles Entra ID</li>
+                    <li>Politiques CA Tier 0</li>
+                    <li>Configuration PAW</li>
+                </ul>
+                
+                <h4>Audit Semestriel</h4>
+                <ul>
+                    <li>Permissions API</li>
+                    <li>Applications à privilèges élevés</li>
+                </ul>
+                
+                <h4>Alerting</h4>
+                <ul>
+                    <li>Toute activation PIM : alerte</li>
+                    <li>Toute tentative d'accès Tier 0 depuis un poste non PAW : alerte</li>
+                    <li>Toute élévation anormale : alerte Defender</li>
+                </ul>
+            </section>
+            
+            <!-- TIER 1 -->
+            <section id="tier1" class="tier-section">
+                <div class="tier-header">
+                    <h2>Tier 1 - Utilisateurs Internes</h2>
+                    <p class="objective">Sécuriser les identités des utilisateurs internes standard</p>
+                </div>
+                
+                <h3>Mécanismes de Sécurité</h3>
+                
+                <h4>1. MFA Obligatoire</h4>
+                <ul>
+                    <li>Microsoft Authenticator</li>
+                    <li>Windows Hello</li>
+                    <li>FIDO2 (recommandé)</li>
+                </ul>
+                
+                <h4>2. Identity Protection</h4>
+                <ul>
+                    <li>Risque utilisateur moyen : reset mot de passe</li>
+                    <li>Risque session moyen : MFA</li>
+                </ul>
+                
+                <h4>3. Intune + Compliance Policies</h4>
+                <ul>
+                    <li>Chiffrement obligatoire</li>
+                    <li>Antivirus actif</li>
+                    <li>OS à jour</li>
+                    <li>Boot sécurisé</li>
+                </ul>
+                
+                <h4>4. Defender for Endpoint</h4>
+                <ul>
+                    <li>EDR</li>
+                    <li>Isolation automatique</li>
+                    <li>Remédiation automatique</li>
+                </ul>
+                
+                <h4>5. Restrictions SharePoint / OneDrive</h4>
+                <ul>
+                    <li>App Enforced Restrictions</li>
+                    <li>Blocage téléchargement sur appareils non conformes</li>
+                </ul>
+                
+                <h3>Conditional Access Tier 1</h3>
+                
+                <table class="policy-table">
+                    <thead>
+                        <tr>
+                            <th>Politique</th>
+                            <th>Conditions</th>
+                            <th>Contrôles</th>
+                            <th>Justification</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="policy-id">CA-T1-01</td>
+                            <td>Tous les utilisateurs internes</td>
+                            <td>Require MFA</td>
+                            <td>Protection de base contre compromission</td>
+                        </tr>
+                        <tr>
+                            <td class="policy-id">CA-T1-02</td>
+                            <td>Tous les utilisateurs internes</td>
+                            <td>Require compliant device</td>
+                            <td>Empêcher l'accès depuis appareils non sécurisés</td>
+                        </tr>
+                        <tr>
+                            <td class="policy-id">CA-T1-03</td>
+                            <td>Pays à risque</td>
+                            <td>Block access</td>
+                            <td>Réduire les risques géographiques</td>
+                        </tr>
+                        <tr>
+                            <td class="policy-id">CA-T1-04</td>
+                            <td>SharePoint/OneDrive</td>
+                            <td>Use app enforced restrictions</td>
+                            <td>Protéger les données sensibles</td>
+                        </tr>
+                        <tr>
+                            <td class="policy-id">CA-T1-05</td>
+                            <td>Identity Protection: risque moyen</td>
+                            <td>Require password change</td>
+                            <td>Répondre aux compromissions potentielles</td>
+                        </tr>
+                        <tr>
+                            <td class="policy-id">CA-T1-06</td>
+                            <td>Apps Office 365</td>
+                            <td>Require app protection policy OU compliant device</td>
+                            <td>Empêcher vol de session via navigateurs non managés</td>
+                        </tr>
+                        <tr>
+                            <td class="policy-id">CA-T1-07</td>
+                            <td>Client apps = legacy authentication</td>
+                            <td>Block access</td>
+                            <td>Empêcher password spraying et contournement MFA</td>
+                        </tr>
+                        <tr>
+                            <td class="policy-id">CA-T1-08</td>
+                            <td>Toutes les apps cloud</td>
+                            <td>Sign-in frequency: 12h<br>Persistent session: disabled<br>CAE activé</td>
+                            <td>Limiter le vol de token</td>
+                        </tr>
+                        <tr>
+                            <td class="policy-id">CA-T1-09</td>
+                            <td>Risk level = high</td>
+                            <td>Block access</td>
+                            <td>Empêcher l'accès lors d'activité anormale</td>
+                        </tr>
+                        <tr>
+                            <td class="policy-id">CA-T1-10</td>
+                            <td>Applications sensibles (Business Critical)</td>
+                            <td>Require MFA<br>Require compliant device<br>Block download</td>
+                            <td>Protéger les applications critiques</td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <h3>Principe Général sur les Droits Locaux</h3>
+                
+                <div class="danger-box">
+                    <strong>Règle de base :</strong>
+                    <p>Aucun utilisateur Tier 1 n'est administrateur local permanent sur sa machine. Toute élévation de privilège se fait de manière contrôlée, temporaire et tracée, via Intune EPM.</p>
+                </div>
+                
+                <h4>Architecture Cible des Droits Locaux</h4>
+                
+                <p><strong>Groupe Administrators local = vide, sauf :</strong></p>
+                <ul>
+                    <li>Local Administrator (compte local protégé)</li>
+                    <li>AzureAD\Device Administrator (déconseillé pour Tier 1)</li>
+                    <li>Comptes techniques gérés par LAPS</li>
+                </ul>
+                
+                <p><strong>Groupe Users local = utilisateurs Tier 1</strong></p>
+                <ul>
+                    <li>Aucun groupe AD ou Entra ID ne doit ajouter automatiquement des utilisateurs dans Administrators</li>
+                    <li>LAPS gère les comptes locaux techniques</li>
+                    <li>EPM gère les élévations ponctuelles</li>
+                </ul>
+                
+                <h3>Configuration Intune Endpoint Privilege Management (EPM)</h3>
+                
+                <h4>Mode d'Élévation Recommandé</h4>
+                <div class="info-box">
+                    <strong>User Confirmed</strong>
+                    <p>L'utilisateur doit confirmer l'action et fournir une justification.</p>
+                    <ul>
+                        <li>Durée d'élévation : 5 minutes par action</li>
+                        <li>Jamais d'élévation persistante</li>
+                        <li>Jamais d'élévation globale</li>
+                    </ul>
+                </div>
+                
+                <h4>Journalisation</h4>
+                <p>Tous les événements EPM sont envoyés dans :</p>
+                <ul>
+                    <li>Microsoft Defender for Endpoint</li>
+                    <li>Intune Audit Logs</li>
+                    <li>(Optionnel) Log Analytics / Sentinel</li>
+                </ul>
+                
+                <h4>Sécurité EPM</h4>
+                <ul>
+                    <li>Signature obligatoire des binaires autorisés</li>
+                    <li>Hashing SHA256 des exécutables</li>
+                    <li>Interdiction des exécutables non signés</li>
+                    <li>Interdiction des scripts non approuvés</li>
+                </ul>
+                
+                <h4>Modèle d'Élévation JIT</h4>
+                <ol>
+                    <li>L'utilisateur tente une action nécessitant des privilèges élevés</li>
+                    <li>EPM détecte l'action</li>
+                    <li>Une fenêtre EPM apparaît</li>
+                    <li>L'utilisateur fournit justification et éventuellement un ticket ITSM</li>
+                    <li>L'élévation est accordée uniquement pour cette action</li>
+                    <li>L'action est exécutée</li>
+                    <li>L'élévation expire automatiquement</li>
+                    <li>L'événement est journalisé</li>
+                </ol>
+                
+                <h3>Politiques EPM Recommandées</h3>
+                
+                <table class="policy-table">
+                    <thead>
+                        <tr>
+                            <th>Politique</th>
+                            <th>Objectif</th>
+                            <th>Exemples</th>
+                            <th>Paramètres</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="policy-id">EPM-T1-01</td>
+                            <td>Installation d'applications approuvées</td>
+                            <td>Adobe Reader, Zoom, installateurs internes</td>
+                            <td>Élément : .exe/.msi signé<br>Mode : User Confirmed<br>Durée : 5 min</td>
+                        </tr>
+                        <tr>
+                            <td class="policy-id">EPM-T1-02</td>
+                            <td>Installation de drivers approuvés</td>
+                            <td>Driver imprimante, scanner, carte à puce</td>
+                            <td>Élément : signature fabricant<br>Mode : User Confirmed</td>
+                        </tr>
+                        <tr>
+                            <td class="policy-id">EPM-T1-03</td>
+                            <td>Outils de support interne</td>
+                            <td>Scripts PowerShell signés, outils diagnostic réseau</td>
+                            <td>Élément : signature interne<br>Mode : User Confirmed</td>
+                        </tr>
+                        <tr>
+                            <td class="policy-id">EPM-T1-04</td>
+                            <td>Paramètres système autorisés</td>
+                            <td>Modifier Wi-Fi, ajouter imprimante réseau</td>
+                            <td>Élément : processus système Windows<br>Mode : User Confirmed</td>
+                        </tr>
+                        <tr>
+                            <td class="policy-id">EPM-T1-05</td>
+                            <td>Actions interdites (bloquées)</td>
+                            <td>Désactivation Defender, modification registre, scripts non signés</td>
+                            <td>Blocage complet</td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <h3>Contrôles de Conformité liés aux Droits Locaux</h3>
+                
+                <div class="signal-list">
+                    <div class="signal-item">
+                        <strong>Contrôle 1 - Non Admin Local</strong>
+                        Script Intune de détection. Si admin local : appareil non compliant
+                    </div>
+                    <div class="signal-item">
+                        <strong>Contrôle 2 - EPM Actif</strong>
+                        Vérification via tag Intune, présence du service et politiques EPM
+                    </div>
+                    <div class="signal-item">
+                        <strong>Contrôle 3 - Defender for Endpoint</strong>
+                        EDR onboarding obligatoire, Tamper Protection activée
+                    </div>
+                    <div class="signal-item">
+                        <strong>Contrôle 4 - OS Minimum</strong>
+                        Patchs < 30 jours
+                    </div>
+                    <div class="signal-item">
+                        <strong>Contrôle 5 - Chiffrement</strong>
+                        BitLocker XTS-AES 256 ou FileVault pour macOS
+                    </div>
+                </div>
+                
+                <h3>Gouvernance et Audit</h3>
+                
+                <h4>Gouvernance</h4>
+                <ul>
+                    <li>Les politiques EPM sont gérées par l'équipe Endpoint Management</li>
+                    <li>Les demandes d'ajout d'applications approuvées passent par un processus ITSM</li>
+                    <li>Les VIP ne bénéficient d'aucune exception</li>
+                </ul>
+                
+                <h4>Audit</h4>
+                <ul>
+                    <li>Audit mensuel des élévations EPM</li>
+                    <li>Audit trimestriel des membres du groupe Administrators local</li>
+                    <li>Audit semestriel des politiques EPM</li>
+                </ul>
+            </section>
+            
+            <!-- TIER 2 -->
+            <section id="tier2" class="tier-section">
+                <div class="tier-header">
+                    <h2>Tier 2 - Utilisateurs Externes</h2>
+                    <p class="objective">Permettre la collaboration externe sans jamais exposer les ressources internes sensibles</p>
+                </div>
+                
+                <div class="warning-box">
+                    <p>Les utilisateurs Tier 2 sont les identités les moins maîtrisées par l'entreprise. Elles doivent donc être fortement cloisonnées, limitées et surveillées.</p>
+                </div>
+                
+                <div class="definition-box">
+                    <h4>Identités appartenant au Tier 2</h4>
+                    <ul>
+                        <li>Utilisateurs B2B (Entra ID B2B Collaboration)</li>
+                        <li>Utilisateurs B2B Direct Connect (Teams Shared Channels)</li>
+                        <li>Fournisseurs / prestataires / consultants</li>
+                        <li>Partenaires externes</li>
+                        <li>Comptes invités créés automatiquement via partage Teams/SharePoint</li>
+                        <li>Comptes externes créés via Entitlement Management</li>
+                    </ul>
+                    
+                    <strong>N'appartiennent PAS à ce tier :</strong>
+                    <ul>
+                        <li>Comptes internes : Tier 1</li>
+                        <li>Comptes applicatifs : Tier 4</li>
+                        <li>Comptes admins : Tier 0</li>
+                    </ul>
+                </div>
+                
+                <h3>Mécanismes de Sécurité</h3>
+                
+                <h4>Entra External Identities - Configuration Obligatoire</h4>
+                <ul>
+                    <li>MFA obligatoire pour tous les externes</li>
+                    <li>Consentement utilisateur désactivé</li>
+                    <li>Auto-redemption activée (pour simplifier l'onboarding)</li>
+                    <li>Restriction des domaines externes autorisés</li>
+                    <li>Expiration automatique des comptes invités (30 à 90 jours)</li>
+                    <li>Accès limité aux ressources spécifiques (pas d'accès global)</li>
+                </ul>
+                
+                <h4>B2B Collaboration</h4>
+                <ul>
+                    <li>Les invités accèdent via leur propre tenant</li>
+                    <li>Authentification gérée par leur organisation</li>
+                    <li>MFA enforced via CA côté ressource</li>
+                </ul>
+                
+                <h4>B2B Direct Connect (Teams Shared Channels)</h4>
+                <ul>
+                    <li>Pas de création d'invité dans votre tenant</li>
+                    <li>Contrôles basés sur Cross-tenant access settings</li>
+                    <li>Très utile pour les partenaires stratégiques</li>
+                </ul>
+                
+                <h3>Entitlement Management (Identity Governance)</h3>
+                
+                <div class="info-box">
+                    <h4>Objectif</h4>
+                    <p>Automatiser l'onboarding/offboarding des externes</p>
+                    
+                    <h4>Configuration Recommandée</h4>
+                    <ul>
+                        <li>Access Packages dédiés aux externes</li>
+                        <li>Expiration automatique (30, 60 ou 90 jours)</li>
+                        <li>Revalidation obligatoire</li>
+                        <li>Sponsor interne obligatoire</li>
+                        <li>Workflow d'approbation</li>
+                        <li>Auto-offboarding si non utilisé</li>
+                    </ul>
+                    
+                    <h4>Avantages</h4>
+                    <ul>
+                        <li>Pas de comptes externes "fantômes"</li>
+                        <li>Pas de droits permanents</li>
+                        <li>Gouvernance automatisée</li>
+                    </ul>
+                </div>
+                
+                <h3>Access Reviews (Obligatoire pour Tier 2)</h3>
+                
+                <h4>Recommandations Microsoft</h4>
+                <ul>
+                    <li>Revue tous les 90 jours</li>
+                    <li>Validée par : le propriétaire métier ou le sponsor interne</li>
+                </ul>
+                
+                <h4>Éléments à Revoir</h4>
+                <ul>
+                    <li>Accès aux groupes</li>
+                    <li>Accès aux applications</li>
+                    <li>Accès aux sites SharePoint</li>
+                    <li>Existence même du compte invité</li>
+                </ul>
+                
+                <h3>Restrictions de Collaboration</h3>
+                
+                <h4>Teams</h4>
+                <ul>
+                    <li>Interdire les chats 1:1 externes</li>
+                    <li>Autoriser uniquement les canaux dédiés externes</li>
+                    <li>Interdire le partage d'écran si non nécessaire</li>
+                    <li>Interdire l'enregistrement de réunions</li>
+                </ul>
+                
+                <h4>SharePoint</h4>
+                <ul>
+                    <li>Sites dédiés aux externes</li>
+                    <li>Pas d'accès aux sites internes</li>
+                    <li>Pas de synchronisation OneDrive</li>
+                    <li>Pas de téléchargement sur appareils non conformes</li>
+                </ul>
+                
+                <h4>OneDrive</h4>
+                <ul>
+                    <li>Désactivé pour les externes</li>
+                </ul>
+                
+                <h3>BYOD & MAM (Mobile Application Management)</h3>
+                
+                <div class="info-box">
+                    <p>Les externes utilisent souvent leurs propres appareils (BYOD)</p>
+                    
+                    <h4>Exigences</h4>
+                    <ul>
+                        <li>Pas d'exigence "device compliant" (car pas gérable)</li>
+                        <li>MAM obligatoire (App Protection Policies)</li>
+                        <li>Chiffrement des données applicatives</li>
+                        <li>Blocage du copier/coller vers apps personnelles</li>
+                        <li>Blocage du stockage local</li>
+                    </ul>
+                </div>
+                
+                <h3>Intune Compliance Policies - Signaux Tier 2</h3>
+                
+                <div class="signal-list">
+                    <div class="signal-item">
+                        <strong>Signal 1 - OS Minimum</strong>
+                        iOS, Android, Windows (si accès via navigateur)
+                    </div>
+                    <div class="signal-item">
+                        <strong>Signal 2 - Appareil Non Jailbreaké/Rooté</strong>
+                        Jailbreak = blocage, Root = blocage
+                    </div>
+                    <div class="signal-item">
+                        <strong>Signal 3 - Navigateur Moderne</strong>
+                        Edge, Chrome, Safari, Firefox
+                    </div>
+                    <div class="signal-item">
+                        <strong>Signal 4 - MAM Obligatoire</strong>
+                        App Protection Policies appliquées
+                    </div>
+                </div>
+                
+                <h3>Conditional Access Tier 2</h3>
+                
+                <table class="policy-table">
+                    <thead>
+                        <tr>
+                            <th>Politique</th>
+                            <th>Conditions</th>
+                            <th>Contrôles</th>
+                            <th>Justification</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="policy-id">CA-T2-01</td>
+                            <td>Tous les utilisateurs externes</td>
+                            <td>Require MFA</td>
+                            <td>Les externes sont la cible principale des attaques</td>
+                        </tr>
+                        <tr>
+                            <td class="policy-id">CA-T2-02</td>
+                            <td>Cloud apps = liste blanche</td>
+                            <td>Block all others</td>
+                            <td>Empêche un invité d'accéder à des ressources internes</td>
+                        </tr>
+                        <tr>
+                            <td class="policy-id">CA-T2-03</td>
+                            <td>Pays à risque</td>
+                            <td>Block access</td>
+                            <td>Réduit les risques d'accès frauduleux</td>
+                        </tr>
+                        <tr>
+                            <td class="policy-id">CA-T2-04</td>
+                            <td>Sessions externes</td>
+                            <td>Persistent browser session = disabled</td>
+                            <td>Empêche la persistance de session sur appareil non maîtrisé</td>
+                        </tr>
+                        <tr>
+                            <td class="policy-id">CA-T2-05</td>
+                            <td>Device is rooted/jailbroken</td>
+                            <td>Block access</td>
+                            <td>Empêcher compromission via appareil non sécurisé</td>
+                        </tr>
+                        <tr>
+                            <td class="policy-id">CA-T2-06</td>
+                            <td>Accès aux données</td>
+                            <td>Require app protection policy</td>
+                            <td>Empêche l'exfiltration de données</td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <h3>Gouvernance Tier 2</h3>
+                
+                <h4>Règles Organisationnelles</h4>
+                <ul>
+                    <li>Chaque externe doit avoir un sponsor interne</li>
+                    <li>Chaque externe doit être associé à un Access Package</li>
+                    <li>Aucun externe ne doit être ajouté manuellement à un groupe interne</li>
+                    <li>Aucun externe ne doit avoir de rôle Entra ID (sauf cas exceptionnel de prestataire IT externe, dans ce cas il doit être dans le Tier 0)</li>
+                    <li>Aucun externe ne doit accéder à des ressources internes sensibles</li>
+                </ul>
+                
+                <h4>Audit</h4>
+                <ul>
+                    <li>Audit mensuel des comptes externes inactifs</li>
+                    <li>Audit trimestriel des Access Packages</li>
+                    <li>Audit semestriel des Cross-tenant access settings</li>
+                </ul>
+                
+                <h4>Alerting</h4>
+                <ul>
+                    <li>Toute connexion externe depuis un pays non approuvé</li>
+                    <li>Toute tentative d'accès à une ressource interne</li>
+                    <li>Toute activité anormale détectée par Defender</li>
+                </ul>
+            </section>
+            
+            <!-- TIER 3 -->
+            <section id="tier3" class="tier-section">
+                <div class="tier-header">
+                    <h2>Tier 3 - Devices (Appareils)</h2>
+                    <p class="objective">Sécuriser les identités "Device" dans Entra ID, car un appareil compromis = un utilisateur compromis</p>
+                </div>
+                
+                <div class="definition-box">
+                    <h4>Ce qui appartient au Tier 3</h4>
+                    <ul>
+                        <li>Appareils Entra Joined (Azure AD Joined)</li>
+                        <li>Appareils Entra Hybrid Joined</li>
+                        <li>Appareils enregistrés BYOD (Workplace Joined / Registered)</li>
+                        <li>Objets Device dans Entra ID</li>
+                        <li>Objets Device MDM (Intune)</li>
+                        <li>Objets Device MDE (Defender for Endpoint)</li>
+                    </ul>
+                </div>
+                
+                <h3>Pourquoi un Tier 3 ?</h3>
+                
+                <div class="warning-box">
+                    <ul>
+                        <li>Un device est une identité dans Entra ID</li>
+                        <li>Un device compromis = token theft, vol de session, vol de refresh token</li>
+                        <li>Un device peut être utilisé pour contourner MFA</li>
+                        <li>Un device peut servir de pivot vers des comptes Tier 1 ou Tier 0</li>
+                        <li>Les attaques modernes (AiTM, Mimikatz, Pass-the-Token) ciblent les devices</li>
+                    </ul>
+                    <p><strong>Sécuriser les devices = sécuriser les identités</strong></p>
+                </div>
+                
+                <h3>Mécanismes de Sécurité</h3>
+                
+                <h4>1. Intune Compliance Policies</h4>
+                <p>Les appareils doivent respecter :</p>
+                <ul>
+                    <li>Chiffrement obligatoire (BitLocker / FileVault)</li>
+                    <li>Secure Boot activé</li>
+                    <li>OS à jour (patchs < 30 jours)</li>
+                    <li>Antivirus actif</li>
+                    <li>Firewall actif</li>
+                    <li>Device Health attestation OK</li>
+                </ul>
+                
+                <h4>2. Defender for Endpoint</h4>
+                <ul>
+                    <li>EDR obligatoire</li>
+                    <li>Isolation automatique</li>
+                    <li>Remédiation automatique</li>
+                    <li>Tamper Protection activée</li>
+                    <li>ASR activé</li>
+                    <li>WDAC recommandé</li>
+                </ul>
+                
+                <h4>3. Device Configuration Hardening</h4>
+                <ul>
+                    <li>Désactivation SMBv1</li>
+                    <li>Désactivation NTLM (progressif)</li>
+                    <li>Désactivation PowerShell 2.0</li>
+                    <li>Restriction des scripts non signés</li>
+                    <li>Configuration CIS / Microsoft Security Baseline</li>
+                </ul>
+                
+                <h4>4. Device Identity Protection</h4>
+                <ul>
+                    <li>Device Risk (MDE) intégré dans CA</li>
+                    <li>Device Compliance intégré dans CA</li>
+                    <li>Device Health intégré dans CA</li>
+                </ul>
+                
+                <h3>Conditional Access Tier 3</h3>
+                
+                <table class="policy-table">
+                    <thead>
+                        <tr>
+                            <th>Politique</th>
+                            <th>Conditions</th>
+                            <th>Contrôles</th>
+                            <th>Justification</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="policy-id">CA-T3-01</td>
+                            <td>Utilisateurs Tier 1 et Tier 2</td>
+                            <td>Require compliant device</td>
+                            <td>Empêcher l'accès depuis appareils non sécurisés</td>
+                        </tr>
+                        <tr>
+                            <td class="policy-id">CA-T3-02</td>
+                            <td>Device risk High : Block<br>Device risk Medium : Require compliant</td>
+                            <td>Bloquer ou restreindre selon le risque</td>
+                            <td>Protéger contre appareils compromis</td>
+                        </tr>
+                        <tr>
+                            <td class="policy-id">CA-T3-03</td>
+                            <td>Unmanaged devices</td>
+                            <td>Block access<br>Exception : externes BYOD avec MAM</td>
+                            <td>Bloquer les appareils non enregistrés</td>
+                        </tr>
+                        <tr>
+                            <td class="policy-id">CA-T3-04</td>
+                            <td>Device platform + OS version</td>
+                            <td>Block si OS < version minimale</td>
+                            <td>Bloquer les OS obsolètes</td>
+                        </tr>
+                        <tr>
+                            <td class="policy-id">CA-T3-05</td>
+                            <td>Navigateurs non managés</td>
+                            <td>Require compliant device OU app protection policy</td>
+                            <td>Bloquer navigateurs non managés</td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <h3>Contrôles de Conformité Tier 3</h3>
+                
+                <div class="danger-box">
+                    <h4>Un appareil est non compliant si :</h4>
+                    <ul>
+                        <li>L'utilisateur est admin local (Tier 1 rule)</li>
+                        <li>BitLocker désactivé</li>
+                        <li>Secure Boot désactivé</li>
+                        <li>MDE non onboardé</li>
+                        <li>Tamper Protection désactivée</li>
+                        <li>OS non patché</li>
+                        <li>EPM non actif (si applicable)</li>
+                        <li>Device Risk = High</li>
+                    </ul>
+                    <p><strong>Un appareil non compliant = accès bloqué aux données sensibles</strong></p>
+                </div>
+                
+                <h3>Gouvernance Tier 3</h3>
+                
+                <h4>Gestion des Appareils</h4>
+                <ul>
+                    <li>Tous les appareils internes doivent être Intune Managed</li>
+                    <li>Les comptes locaux sont gérés via LAPS</li>
+                    <li>Les élévations locales via EPM (Tier 1)</li>
+                </ul>
+                
+                <h4>Cycle de Vie</h4>
+                <ul>
+                    <li>Enregistrement automatique via Autopilot</li>
+                    <li>Retrait automatique des devices inactifs (> 90 jours)</li>
+                    <li>Rotation automatique des clés BitLocker</li>
+                    <li>Rotation automatique des mots de passe locaux (LAPS)</li>
+                </ul>
+                
+                <h4>Audit</h4>
+                <ul>
+                    <li>Audit mensuel des devices non compliant</li>
+                    <li>Audit trimestriel des devices inactifs</li>
+                    <li>Audit semestriel des baselines de sécurité</li>
+                </ul>
+            </section>
+            
+            <!-- TIER 4 -->
+            <section id="tier4" class="tier-section">
+                <div class="tier-header">
+                    <h2>Tier 4 - Applications (App Registrations / Enterprise Apps / Workload Identities)</h2>
+                    <p class="objective">Empêcher les applications d'obtenir des privilèges excessifs, éviter les escalades vers Tier 0, et contrôler strictement les permissions API</p>
+                </div>
+                
+                <div class="definition-box">
+                    <h4>Identités appartenant au Tier 4</h4>
+                    <ul>
+                        <li>App registrations (Azure AD applications)</li>
+                        <li>Enterprise Applications (Service Principals)</li>
+                        <li>Workload Identities (Managed Identities, Service Principals)</li>
+                        <li>Applications utilisant Microsoft Graph</li>
+                        <li>Applications utilisant des secrets ou certificats</li>
+                        <li>Applications ayant des permissions API (delegated ou application)</li>
+                        <li>Applications synchronisées depuis des services SaaS</li>
+                    </ul>
+                    
+                    <strong>N'appartiennent PAS à ce tier :</strong>
+                    <ul>
+                        <li>Comptes humains : Tier 1 ou Tier 0</li>
+                        <li>Devices : Tier 3</li>
+                        <li>Utilisateurs externes : Tier 2</li>
+                    </ul>
+                </div>
+                
+                <div class="danger-box">
+                    <h4>Risques Spécifiques Tier 4</h4>
+                    <p>Les applications peuvent :</p>
+                    <ul>
+                        <li>Obtenir des permissions plus élevées que des admins humains</li>
+                        <li>Contourner MFA</li>
+                        <li>Contourner Conditional Access</li>
+                        <li>Exfiltrer des données via API</li>
+                        <li>Être compromises via un secret faible</li>
+                        <li>Être utilisées pour escalader vers Global Admin</li>
+                    </ul>
+                    <p><strong>C'est pourquoi Tier 4 doit être traité comme un "Tier 0 bis"</strong></p>
+                </div>
+                
+                <h3>Mécanismes de Sécurité</h3>
+                
+                <h4>1. App Governance (Defender for Cloud Apps) - Obligatoire</h4>
+                
+                <p><strong>Ce que App Governance doit surveiller :</strong></p>
+                <ul>
+                    <li>Applications avec permissions sensibles</li>
+                    <li>Applications qui accèdent à des données en masse</li>
+                    <li>Applications qui téléchargent des données</li>
+                    <li>Applications qui modifient des paramètres de sécurité</li>
+                    <li>Applications qui utilisent des permissions "application" (non déléguées)</li>
+                    <li>Applications qui contournent MFA</li>
+                </ul>
+                
+                <p><strong>Alertes recommandées :</strong></p>
+                <ul>
+                    <li>Application with high privilege</li>
+                    <li>Suspicious app behavior</li>
+                    <li>Mass download</li>
+                    <li>Impossible travel (API calls)</li>
+                    <li>OAuth app with risky permissions</li>
+                </ul>
+                
+                <h4>2. Consentement Administrateur Contrôlé</h4>
+                
+                <div class="info-box">
+                    <strong>Règles obligatoires :</strong>
+                    <ul>
+                        <li>Consentement utilisateur désactivé</li>
+                        <li>Consentement admin obligatoire</li>
+                        <li>Workflow d'approbation (via PIM for Applications)</li>
+                        <li>Justification obligatoire</li>
+                        <li>Audit automatique</li>
+                    </ul>
+                    <p><strong>Pourquoi ?</strong> Empêcher un utilisateur interne ou externe d'ajouter une application malveillante</p>
+                </div>
+                
+                <h4>3. PIM for Applications (Privileged Identity Management)</h4>
+                
+                <p><strong>Objectif :</strong> Gérer les rôles applicatifs comme des rôles humains</p>
+                
+                <p><strong>Rôles concernés :</strong></p>
+                <ul>
+                    <li>Application Administrator</li>
+                    <li>Cloud Application Administrator</li>
+                    <li>Privileged Authentication Administrator (si lié à app)</li>
+                    <li>Owner d'une App Registration</li>
+                </ul>
+                
+                <p><strong>Configuration recommandée :</strong></p>
+                <ul>
+                    <li>Activation JIT</li>
+                    <li>Approbation obligatoire</li>
+                    <li>Durée maximale : 1 heure</li>
+                    <li>Justification obligatoire</li>
+                    <li>Notification automatique</li>
+                    <li>Audit dans Log Analytics</li>
+                </ul>
+                
+                <h4>4. Authentification Applicative Sécurisée</h4>
+                
+                <div class="danger-box">
+                    <strong>Secrets interdits :</strong>
+                    <ul>
+                        <li>Secrets texte</li>
+                        <li>Secrets de plus de 6 mois</li>
+                        <li>Secrets non rotés</li>
+                        <li>Secrets stockés dans du code</li>
+                    </ul>
+                </div>
+                
+                <div class="definition-box">
+                    <strong>Obligatoire :</strong>
+                    <ul>
+                        <li>Certificats (clé privée protégée)</li>
+                        <li>Managed Identities (identité gérée par Azure)</li>
+                        <li>Rotation automatique</li>
+                    </ul>
+                    
+                    <strong>Recommandé :</strong>
+                    <ul>
+                        <li>Certificats RSA 4096</li>
+                        <li>Durée de vie courte (6-12 mois)</li>
+                        <li>Stockage dans Key Vault</li>
+                    </ul>
+                </div>
+                
+                <h4>5. Permissions API Minimales (Least Privilege)</h4>
+                
+                <div class="warning-box">
+                    <strong>Obligatoire :</strong>
+                    <ul>
+                        <li>Analyse des permissions API avant approbation</li>
+                        <li>Interdiction des permissions "application" sauf justification</li>
+                        <li>Interdiction des permissions suivantes sans validation Tier 0 :
+                            <ul>
+                                <li><code>Directory.ReadWrite.All</code></li>
+                                <li><code>Directory.AccessAsUser.All</code></li>
+                                <li><code>User.ReadWrite.All</code></li>
+                                <li><code>Group.ReadWrite.All</code></li>
+                                <li><code>Policy.ReadWrite.ConditionalAccess</code></li>
+                                <li><code>RoleManagement.ReadWrite.Directory</code></li>
+                            </ul>
+                        </li>
+                    </ul>
+                    
+                    <strong>Revue trimestrielle obligatoire :</strong>
+                    <ul>
+                        <li>Permissions API</li>
+                        <li>Owners</li>
+                        <li>Secrets / certificats</li>
+                    </ul>
+                </div>
+                
+                <h3>Intune / Compliance Policies - Tier 4</h3>
+                
+                <div class="info-box">
+                    <p>Les applications ne sont pas des devices, donc pas de compliance device. Mais vous pouvez imposer des signaux de sécurité applicatifs :</p>
+                </div>
+                
+                <div class="signal-list">
+                    <div class="signal-item">
+                        <strong>Signal 1 - Certificat Obligatoire</strong>
+                        Authentification par certificat uniquement
+                    </div>
+                    <div class="signal-item">
+                        <strong>Signal 2 - Rotation Automatique</strong>
+                        Rotation des secrets/certificats programmée
+                    </div>
+                    <div class="signal-item">
+                        <strong>Signal 3 - Permissions API Minimales</strong>
+                        Principe du moindre privilège appliqué
+                    </div>
+                    <div class="signal-item">
+                        <strong>Signal 4 - Owner Identifié</strong>
+                        Owner et sponsor interne documentés
+                    </div>
+                    <div class="signal-item">
+                        <strong>Signal 5 - App Governance Activé</strong>
+                        Surveillance active par Defender for Cloud Apps
+                    </div>
+                    <div class="signal-item">
+                        <strong>Signal 6 - Pas de Secret Expiré</strong>
+                        Aucun secret ou certificat expiré
+                    </div>
+                    <div class="signal-item">
+                        <strong>Signal 7 - Permissions Application Justifiées</strong>
+                        Permissions "application" documentées et approuvées
+                    </div>
+                </div>
+                
+                <h3>Conditional Access Tier 4</h3>
+                
+                <div class="info-box">
+                    <p>Conditional Access peut maintenant s'appliquer aux workload identities (nouveauté Entra)</p>
+                </div>
+                
+                <table class="policy-table">
+                    <thead>
+                        <tr>
+                            <th>Politique</th>
+                            <th>Conditions</th>
+                            <th>Contrôles</th>
+                            <th>Justification</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="policy-id">CA-T4-01</td>
+                            <td>Workload Identities</td>
+                            <td>Require certificate-based authentication<br>Block secret-based authentication</td>
+                            <td>Empêcher les secrets faibles ou volés</td>
+                        </tr>
+                        <tr>
+                            <td class="policy-id">CA-T4-02</td>
+                            <td>Applications avec legacy auth</td>
+                            <td>Block legacy authentication</td>
+                            <td>Empêcher l'utilisation de protocoles obsolètes</td>
+                        </tr>
+                        <tr>
+                            <td class="policy-id">CA-T4-03</td>
+                            <td>Applications avec comportement suspect</td>
+                            <td>Block risky app behavior<br>Block mass download<br>Block suspicious API calls</td>
+                            <td>Protéger contre l'exfiltration de données</td>
+                        </tr>
+                        <tr>
+                            <td class="policy-id">CA-T4-04</td>
+                            <td>Cloud apps = liste blanche</td>
+                            <td>Block all others</td>
+                            <td>Limiter l'accès aux ressources sensibles</td>
+                        </tr>
+                        <tr>
+                            <td class="policy-id">CA-T4-05</td>
+                            <td>Workload identity risk = high</td>
+                            <td>Block access</td>
+                            <td>Bloquer les identités applicatives à risque</td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <h3>Gouvernance Tier 4</h3>
+                
+                <h4>Règles Organisationnelles</h4>
+                
+                <div class="definition-box">
+                    <strong>Chaque application doit avoir :</strong>
+                    <ul>
+                        <li>Un owner interne</li>
+                        <li>Un sponsor métier</li>
+                        <li>Une fiche d'usage</li>
+                        <li>Une revue trimestrielle</li>
+                    </ul>
+                </div>
+                
+                <div class="danger-box">
+                    <strong>Aucune application ne doit :</strong>
+                    <ul>
+                        <li>Avoir des permissions API non justifiées</li>
+                        <li>Être propriétaire d'une autre application</li>
+                        <li>Avoir un secret non roté</li>
+                        <li>Avoir un owner externe</li>
+                    </ul>
+                </div>
+                
+                <h4>Audit</h4>
+                <ul>
+                    <li>Audit mensuel des secrets expirés</li>
+                    <li>Audit trimestriel des permissions API</li>
+                    <li>Audit semestriel des applications inactives</li>
+                </ul>
+                
+                <h4>Alerting</h4>
+                <ul>
+                    <li>Application with high privilege</li>
+                    <li>Application with suspicious behavior</li>
+                    <li>Application with mass download</li>
+                    <li>Application with new risky permission</li>
+                </ul>
+            </section>
+            
+            <!-- SYNTHÈSE -->
+            <section class="tier-section">
+                <div class="tier-header">
+                    <h2>Tableau de Synthèse</h2>
+                    <p class="objective">Vue d'ensemble du modèle de sécurité par tiers</p>
+                </div>
+                
+                <table class="policy-table">
+                    <thead>
+                        <tr>
+                            <th>Tier</th>
+                            <th>Identités</th>
+                            <th>Mécanismes Clés</th>
+                            <th>Niveau de Risque</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="policy-id">Tier 0</td>
+                            <td>Administrateurs, comptes privilégiés</td>
+                            <td>PIM, FIDO2, PAW, Sessions 1h</td>
+                            <td style="background-color: #f8d7da; font-weight: bold;">CRITIQUE</td>
+                        </tr>
+                        <tr>
+                            <td class="policy-id">Tier 1</td>
+                            <td>Utilisateurs internes standard</td>
+                            <td>MFA, Device Compliance, EPM, EDR</td>
+                            <td style="background-color: #fff3cd; font-weight: bold;">ÉLEVÉ</td>
+                        </tr>
+                        <tr>
+                            <td class="policy-id">Tier 2</td>
+                            <td>Utilisateurs externes, invités, partenaires</td>
+                            <td>MFA, MAM, Access Reviews, Expiration</td>
+                            <td style="background-color: #fff3cd; font-weight: bold;">ÉLEVÉ</td>
+                        </tr>
+                        <tr>
+                            <td class="policy-id">Tier 3</td>
+                            <td>Appareils, devices</td>
+                            <td>Compliance, MDE, BitLocker, Patchs</td>
+                            <td style="background-color: #fff3cd; font-weight: bold;">ÉLEVÉ</td>
+                        </tr>
+                        <tr>
+                            <td class="policy-id">Tier 4</td>
+                            <td>Applications, workload identities</td>
+                            <td>App Governance, Certificats, API Governance</td>
+                            <td style="background-color: #f8d7da; font-weight: bold;">CRITIQUE</td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <h3>Principes Fondamentaux</h3>
+                
+                <div class="info-box">
+                    <h4>Zero Trust</h4>
+                    <ul>
+                        <li>Ne jamais faire confiance, toujours vérifier</li>
+                        <li>Privilèges minimaux (Least Privilege)</li>
+                        <li>Assumer la compromission (Assume Breach)</li>
+                        <li>Vérification explicite à chaque accès</li>
+                    </ul>
+                </div>
+                
+                <div class="definition-box">
+                    <h4>Segmentation par Tier</h4>
+                    <ul>
+                        <li>Isolation stricte entre les tiers</li>
+                        <li>Pas d'escalade possible entre tiers</li>
+                        <li>Contrôles adaptés au niveau de risque</li>
+                        <li>Gouvernance et audit systématiques</li>
+                    </ul>
+                </div>
+                
+                <div class="warning-box">
+                    <h4>Points d'Attention</h4>
+                    <ul>
+                        <li>Tier 0 et Tier 4 sont les plus critiques</li>
+                        <li>Un device compromis peut compromettre toutes les identités</li>
+                        <li>Les externes sont la surface d'attaque la plus large</li>
+                        <li>Les applications peuvent contourner les contrôles humains</li>
+                    </ul>
+                </div>
+                
+                <h3>Ordre de Déploiement Recommandé</h3>
+                
+                <ol style="font-size: 1.1em; line-height: 2;">
+                    <li><strong>Phase 1 - Fondations</strong> : Tier 0 (PAW, PIM, FIDO2)</li>
+                    <li><strong>Phase 2 - Protection des endpoints</strong> : Tier 3 (Compliance, MDE)</li>
+                    <li><strong>Phase 3 - Utilisateurs internes</strong> : Tier 1 (MFA, EPM, CA)</li>
+                    <li><strong>Phase 4 - Identités applicatives</strong> : Tier 4 (App Governance, Certificats)</li>
+                    <li><strong>Phase 5 - Collaboration externe</strong> : Tier 2 (B2B, MAM, Access Reviews)</li>
+                </ol>
+                
+                <h3>Matrice de Conformité</h3>
+                
+                <table class="policy-table">
+                    <thead>
+                        <tr>
+                            <th>Contrôle</th>
+                            <th>T0</th>
+                            <th>T1</th>
+                            <th>T2</th>
+                            <th>T3</th>
+                            <th>T4</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>MFA</strong></td>
+                            <td style="background-color: #d4edda;">FIDO2</td>
+                            <td style="background-color: #d4edda;">Obligatoire</td>
+                            <td style="background-color: #d4edda;">Obligatoire</td>
+                            <td style="background-color: #f8f9fa;">N/A</td>
+                            <td style="background-color: #f8f9fa;">N/A</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Device Compliance</strong></td>
+                            <td style="background-color: #d4edda;">PAW</td>
+                            <td style="background-color: #d4edda;">Obligatoire</td>
+                            <td style="background-color: #fff3cd;">MAM</td>
+                            <td style="background-color: #d4edda;">Obligatoire</td>
+                            <td style="background-color: #f8f9fa;">N/A</td>
+                        </tr>
+                        <tr>
+                            <td><strong>EDR (MDE)</strong></td>
+                            <td style="background-color: #d4edda;">Obligatoire</td>
+                            <td style="background-color: #d4edda;">Obligatoire</td>
+                            <td style="background-color: #f8d7da;">Non</td>
+                            <td style="background-color: #d4edda;">Obligatoire</td>
+                            <td style="background-color: #f8f9fa;">N/A</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Chiffrement</strong></td>
+                            <td style="background-color: #d4edda;">BitLocker</td>
+                            <td style="background-color: #d4edda;">BitLocker</td>
+                            <td style="background-color: #fff3cd;">MAM</td>
+                            <td style="background-color: #d4edda;">BitLocker</td>
+                            <td style="background-color: #f8f9fa;">N/A</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Authentification</strong></td>
+                            <td style="background-color: #d4edda;">Certificat</td>
+                            <td style="background-color: #d4edda;">MFA</td>
+                            <td style="background-color: #d4edda;">MFA</td>
+                            <td style="background-color: #d4edda;">Certificat Device</td>
+                            <td style="background-color: #d4edda;">Certificat</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Privilèges</strong></td>
+                            <td style="background-color: #d4edda;">PIM (JIT)</td>
+                            <td style="background-color: #d4edda;">EPM (JIT)</td>
+                            <td style="background-color: #f8d7da;">Aucun</td>
+                            <td style="background-color: #f8f9fa;">N/A</td>
+                            <td style="background-color: #d4edda;">PIM Apps</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Session Duration</strong></td>
+                            <td style="background-color: #d4edda;">1h</td>
+                            <td style="background-color: #fff3cd;">12h</td>
+                            <td style="background-color: #fff3cd;">Non persistante</td>
+                            <td style="background-color: #f8f9fa;">N/A</td>
+                            <td style="background-color: #f8f9fa;">N/A</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Audit Frequency</strong></td>
+                            <td style="background-color: #d4edda;">Mensuel</td>
+                            <td style="background-color: #fff3cd;">Trimestriel</td>
+                            <td style="background-color: #d4edda;">Mensuel</td>
+                            <td style="background-color: #fff3cd;">Trimestriel</td>
+                            <td style="background-color: #d4edda;">Mensuel</td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <h3>Ressources et Références</h3>
+                
+                <div class="info-box">
+                    <h4>Documentation Microsoft</h4>
+                    <ul>
+                        <li><a href="https://learn.microsoft.com/en-us/security/zero-trust/" target="_blank">Microsoft Zero Trust</a></li>
+                        <li><a href="https://learn.microsoft.com/en-us/azure/active-directory/conditional-access/" target="_blank">Conditional Access</a></li>
+                        <li><a href="https://learn.microsoft.com/en-us/azure/active-directory/privileged-identity-management/" target="_blank">Privileged Identity Management</a></li>
+                        <li><a href="https://learn.microsoft.com/en-us/mem/intune/" target="_blank">Microsoft Intune</a></li>
+                        <li><a href="https://learn.microsoft.com/en-us/microsoft-365/security/defender-endpoint/" target="_blank">Microsoft Defender for Endpoint</a></li>
+                    </ul>
+                </div>
+                
+                <h3>Glossaire</h3>
+                
+                <table class="policy-table">
+                    <thead>
+                        <tr>
+                            <th>Terme</th>
+                            <th>Définition</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>ASR</strong></td>
+                            <td>Attack Surface Reduction - Réduction de la surface d'attaque</td>
+                        </tr>
+                        <tr>
+                            <td><strong>B2B</strong></td>
+                            <td>Business to Business - Collaboration entre organisations</td>
+                        </tr>
+                        <tr>
+                            <td><strong>BYOD</strong></td>
+                            <td>Bring Your Own Device - Utilisation d'appareils personnels</td>
+                        </tr>
+                        <tr>
+                            <td><strong>CA</strong></td>
+                            <td>Conditional Access - Accès conditionnel</td>
+                        </tr>
+                        <tr>
+                            <td><strong>CAE</strong></td>
+                            <td>Continuous Access Evaluation - Évaluation continue de l'accès</td>
+                        </tr>
+                        <tr>
+                            <td><strong>EDR</strong></td>
+                            <td>Endpoint Detection and Response - Détection et réponse sur les endpoints</td>
+                        </tr>
+                        <tr>
+                            <td><strong>EPM</strong></td>
+                            <td>Endpoint Privilege Management - Gestion des privilèges sur les endpoints</td>
+                        </tr>
+                        <tr>
+                            <td><strong>FIDO2</strong></td>
+                            <td>Fast Identity Online 2 - Standard d'authentification sans mot de passe</td>
+                        </tr>
+                        <tr>
+                            <td><strong>JIT</strong></td>
+                            <td>Just-In-Time - Accès temporaire et à la demande</td>
+                        </tr>
+                        <tr>
+                            <td><strong>LAPS</strong></td>
+                            <td>Local Administrator Password Solution - Gestion des mots de passe administrateur locaux</td>
+                        </tr>
+                        <tr>
+                            <td><strong>MAM</strong></td>
+                            <td>Mobile Application Management - Gestion des applications mobiles</td>
+                        </tr>
+                        <tr>
+                            <td><strong>MDE</strong></td>
+                            <td>Microsoft Defender for Endpoint</td>
+                        </tr>
+                        <tr>
+                            <td><strong>MFA</strong></td>
+                            <td>Multi-Factor Authentication - Authentification multi-facteurs</td>
+                        </tr>
+                        <tr>
+                            <td><strong>PAW</strong></td>
+                            <td>Privileged Access Workstation - Poste de travail d'accès privilégié</td>
+                        </tr>
+                        <tr>
+                            <td><strong>PIM</strong></td>
+                            <td>Privileged Identity Management - Gestion des identités privilégiées</td>
+                        </tr>
+                        <tr>
+                            <td><strong>WDAC</strong></td>
+                            <td>Windows Defender Application Control - Contrôle des applications Windows</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+        </div>
+        
+        <footer>
+            <p>Documentation Technique - Modèle de Sécurité par Tiers</p>
+            <p>Microsoft Entra ID & Azure - Architecture Zero Trust</p>
+            <p>Version 1.0 - Décembre 2025</p>
+        </footer>
+    </div>
+</body>
+</html>
+                
